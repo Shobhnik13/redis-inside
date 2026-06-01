@@ -1,16 +1,36 @@
 {
   "name": "redis-inside",
   "version": "0.1.0",
-  "description": "A RedisInsight-inspired terminal UI built with Bun, TypeScript, Ink, and ioredis.",
+  "description": "A RedisInsight-inspired terminal UI for browsing, inspecting, and editing Redis from your terminal.",
   "type": "module",
   "bin": {
-    "redis-inside": "./src/main.tsx"
+    "redis-inside": "./dist/redis-inside.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "redis",
+    "redis-insight",
+    "terminal",
+    "tui",
+    "cli",
+    "bun",
+    "ink"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
   },
   "scripts": {
     "dev": "bun run src/main.tsx",
     "start": "bun run src/main.tsx",
     "seed:demo": "bun run scripts/seed-demo.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build": "bun build ./src/main.tsx --target=node --packages=external --outfile dist/redis-inside.js && chmod +x dist/redis-inside.js",
+    "prepack": "bun run build"
   },
   "dependencies": {
     "ink": "^5.0.0",

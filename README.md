@@ -15,15 +15,33 @@ A RedisInsight-inspired terminal UI built with **Bun + TypeScript**.
 - Delete keys with confirmation
 - Resize-aware terminal layout
 
-## Install
+## Install as a CLI
+
+After this package is published to npm, install it with either npm or Bun:
+
+```bash
+npm install -g redis-inside
+redis-inside
+```
+
+```bash
+bun install -g redis-inside
+redis-inside
+```
+
+You can also run it without a global install:
+
+```bash
+npx redis-inside
+bunx redis-inside
+```
+
+Requires Node.js 18+ at runtime for the packaged CLI.
+
+## Run from source
 
 ```bash
 bun install
-```
-
-## Run
-
-```bash
 bun run dev
 ```
 
@@ -92,6 +110,43 @@ Esc        cancel search/action/delete state
 CLI screen:
 Enter      run command
 clear      clear command history
+```
+
+## Build and publish
+
+Build the npm package executable:
+
+```bash
+bun run build
+```
+
+Test the packaged CLI locally:
+
+```bash
+node dist/redis-inside.js --help
+npm pack --dry-run
+```
+
+Publish to npm:
+
+```bash
+npm login
+npm publish
+```
+
+If the `redis-inside` name is taken on npm, change `package.json` to a scoped name, for example:
+
+```json
+{
+  "name": "@yourusername/redis-inside"
+}
+```
+
+Then users install with:
+
+```bash
+npm install -g @yourusername/redis-inside
+bun install -g @yourusername/redis-inside
 ```
 
 ## Architecture
