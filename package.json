@@ -1,0 +1,25 @@
+{
+  "name": "redis-inside",
+  "version": "0.1.0",
+  "description": "A RedisInsight-inspired terminal UI built with Bun, TypeScript, Ink, and ioredis.",
+  "type": "module",
+  "bin": {
+    "redis-inside": "./src/main.tsx"
+  },
+  "scripts": {
+    "dev": "bun run src/main.tsx",
+    "start": "bun run src/main.tsx",
+    "seed:demo": "bun run scripts/seed-demo.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ink": "^5.0.0",
+    "ioredis": "^5.4.1",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "bun-types": "^1.1.26",
+    "typescript": "^5.5.4"
+  }
+}
